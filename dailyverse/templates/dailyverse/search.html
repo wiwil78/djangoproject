@@ -1,0 +1,59 @@
+{% extends 'dailyverse/base.html' %}
+
+{% block title %}Recherche | WN Ministries{% endblock %}
+
+{% block content %}
+<main>
+    <h1>Résultats pour "{{ query }}"</h1>
+
+    {% if results %}
+        <div class="results-grid">
+            {% for v in results %}
+            <div class="verset-card">
+                <h2>{{ v.reference }}</h2>
+                <p>{{ v.verset|truncatewords:30 }}</p>
+                {% if v.theme %}
+                    <small>Thème: <a href="{% url 'theme_detail' v.theme.slug %}">{{ v.theme.titre }}</a></small>
+                {% endif %}
+                {% if v.audio %}
+                    <audio controls>
+                        <source src="{{ v.audio.url }}" type="audio/mpeg">
+                    </audio>
+                {% endif %}
+                {% if v.image %}
+                    <img src="{{ v.image.url }}" alt="Verset image">
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Aucun verset trouvé pour votre recherche.</p>
+    {% endif %}
+</main>
+
+<style>
+.results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+.verset-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+.verset-card h2{
+    color:#0B3C5D;
+}
+.verset-card audio{
+    width:100%;
+    margin-top:10px;
+}
+.verset-card img{
+    width:100%;
+    border-radius:12px;
+    margin-top:15px;
+}
+</style>
+{% endblock %}

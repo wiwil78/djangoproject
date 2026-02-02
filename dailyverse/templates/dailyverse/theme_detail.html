@@ -1,0 +1,168 @@
+{% extends 'dailyverse/base.html' %}
+{% block title %}{{ theme.titre }} | Méditations{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= THEME HERO ================= */
+.theme-hero{
+    background:linear-gradient(135deg,#071a2f,#0d3b66);
+    color:white;
+    padding:90px 20px;
+    text-align:center;
+    border-radius:30px;
+    margin-bottom:80px;
+    box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
+.theme-hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+.theme-hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+    color:#f1d48f;
+}
+.theme-hero span{
+    display:block;
+    margin-top:20px;
+    font-size:14px;
+    opacity:.8;
+}
+.theme-hero a{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 36px;
+    background:#d4af37;
+    color:#071a2f;
+    font-weight:700;
+    border-radius:40px;
+    text-decoration:none;
+    transition:.3s;
+}
+.theme-hero a:hover{
+    background:#fff;
+}
+
+/* ================= TIMELINE ================= */
+.timeline{
+    max-width:1000px;
+    margin:auto;
+}
+.timeline h2{
+    text-align:center;
+    font-size:36px;
+    color:#071a2f;
+    margin-bottom:50px;
+}
+
+.meditation-card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+    position:relative;
+    overflow:hidden;
+}
+.meditation-card::before{
+    content:'';
+    position:absolute;
+    left:0;
+    top:0;
+    width:6px;
+    height:100%;
+    background:#d4af37;
+}
+.meditation-card h3{
+    color:#0d3b66;
+    margin-bottom:8px;
+}
+.meditation-card small{
+    color:#888;
+    font-size:13px;
+}
+.meditation-card strong{
+    display:block;
+    margin:12px 0;
+    color:#071a2f;
+}
+.meditation-card p{
+    line-height:1.6;
+    color:#333;
+}
+
+.meditation-card audio{
+    width:100%;
+    margin-top:20px;
+}
+
+.meditation-card a{
+    display:inline-block;
+    margin-top:20px;
+    color:#0d3b66;
+    font-weight:600;
+}
+
+/* ================= CTA ================= */
+.theme-cta{
+    margin-top:100px;
+    padding:70px 30px;
+    background:linear-gradient(135deg,#0d3b66,#071a2f);
+    color:white;
+    text-align:center;
+    border-radius:25px;
+}
+.theme-cta h3{
+    font-size:32px;
+    margin-bottom:15px;
+}
+.theme-cta p{
+    max-width:700px;
+    margin:auto;
+    color:#f1d48f;
+}
+</style>
+
+<!-- HERO -->
+<section class="theme-hero">
+    <h1>{{ theme.titre }}</h1>
+    <p>{{ theme.description }}</p>
+    <span>Semaine du {{ theme.date_debut }}</span>
+    <a href="#meditations">Commencer la méditation</a>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline" id="meditations">
+    <h2>📖 Méditations de la semaine</h2>
+
+    {% for m in meditations %}
+    <div class="meditation-card">
+        <h3>Jour {{ forloop.counter }}</h3>
+        <small>{{ m.date }}</small>
+
+        <strong>{{ m.reference }}</strong>
+        <p>{{ m.meditation|truncatewords:45 }}</p>
+
+        {% if m.audio %}
+        <audio controls>
+            <source src="{{ m.audio.url }}">
+        </audio>
+        {% endif %}
+    </div>
+    {% empty %}
+        <p style="text-align:center;">Aucune méditation disponible pour ce thème.</p>
+    {% endfor %}
+</section>
+
+<!-- CTA FINAL -->
+<section class="theme-cta">
+    <h3>🙏 Besoin d’accompagnement spirituel ?</h3>
+    <p>
+        Chaque méditation est une semence.  
+        Si tu désires la prière, notre équipe est là pour toi.
+    </p>
+</section>
+
+{% endblock %}

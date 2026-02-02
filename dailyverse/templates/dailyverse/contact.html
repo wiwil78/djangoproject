@@ -1,0 +1,107 @@
+{% extends 'dailyverse/base.html' %}
+
+{% block title %}Contact | WN Ministries{% endblock %}
+
+{% block content %}
+<style>
+.contact-section{
+    max-width:900px;
+    margin:80px auto;
+    padding:40px 20px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.contact-section h1{
+    text-align:center;
+    color:#0B3C5D;
+    margin-bottom:30px;
+    font-size:42px;
+}
+
+.contact-section p{
+    text-align:center;
+    color:#222;
+    font-size:18px;
+    margin-bottom:40px;
+}
+
+.contact-form{
+    display:grid;
+    gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:14px 20px;
+    border-radius:15px;
+    border:1px solid #ccc;
+    font-size:16px;
+    resize:none;
+}
+
+.contact-form button{
+    background:#C9A227;
+    color:#0B3C5D;
+    font-weight:bold;
+    padding:15px 30px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.contact-form button:hover{
+    background:#f1d48f;
+}
+
+.contact-info{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    text-align:center;
+}
+
+.contact-info div h4{
+    color:#0B3C5D;
+    margin-bottom:10px;
+}
+
+.contact-info div p{
+    color:#222;
+    font-size:16px;
+}
+</style>
+
+<div class="contact-section">
+    <h1>Contactez WN Ministries</h1>
+    
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+        <input type="text" name="nom" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre email" required>
+        <textarea name="message" rows="6" placeholder="Votre message" required></textarea>
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <div class="contact-info">
+        <div>
+            <h4>Email</h4>
+            <p>contact@wnministries.org</p>
+        </div>
+        <div>
+            <h4>Téléphone</h4>
+            <p>+509 31 02 13 32</p>
+        </div>
+        <div>
+            <h4>Adresse</h4>
+            <p>Route Nationale # 1, Impasse Bichotte, Haïti</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

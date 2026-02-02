@@ -1,0 +1,11 @@
+{% extends 'dailyverse/base.html' %}
+
+{% block title %}Merci | WN Ministries{% endblock %}
+
+{% block content %}
+<div style="text-align:center; padding:100px 20px;">
+    <h1>🙏 Merci {{ nom }} !</h1>
+    <p>Votre message a été envoyé avec succès. Nous vous répondrons bientôt.</p>
+    <a href="{% url 'home' %}" style="margin-top:20px; display:inline-block; background:#C9A227; color:#0B3C5D; padding:12px 25px; border-radius:25px; text-decoration:none; font-weight:bold;">Retour à l'accueil</a>
+</div>
+{% endblock %}

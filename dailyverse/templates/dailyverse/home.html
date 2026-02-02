@@ -1,0 +1,232 @@
+{% extends 'dailyverse/base.html' %}
+{% block title %}Verset du Jour | WN Ministries{% endblock %}
+
+{% block content %}
+<style>
+
+/* ================= GLOBAL ================= */
+.section{
+    margin-top:120px;
+}
+.section-title{
+    font-size:38px;
+    color:#0B3C5D;
+    text-align:center;
+    margin-bottom:20px;
+}
+.section-sub{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 60px;
+    font-size:18px;
+}
+
+/* ================= TEXT CAROUSEL ================= */
+.text-carousel{
+    background:linear-gradient(135deg,#0B3C5D,#08263D);
+    padding:35px 0;
+    overflow:hidden;
+}
+.carousel-track{
+    display:flex;
+    animation:slideText 25s infinite;
+}
+.carousel-item{
+    flex:0 0 100%;
+    text-align:center;
+    color:white;
+    font-size:24px;
+    padding:0 40px;
+}
+.carousel-item span{
+    color:#C9A227;
+    font-weight:bold;
+}
+@keyframes slideText{
+    0%,30%{transform:translateX(0)}
+    35%,65%{transform:translateX(-100%)}
+    70%,95%{transform:translateX(-200%)}
+}
+
+/* ================= VERSET DU JOUR ================= */
+.verse-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+.verse-text h1{
+    font-size:46px;
+    margin-bottom:25px;
+}
+.verse{
+    font-size:26px;
+    font-style:italic;
+    line-height:1.7;
+}
+.reference{
+    color:#C9A227;
+    font-weight:700;
+}
+.verse-image img{
+    width:100%;
+    border-radius:22px;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+/* ================= EXPLORER PAR INTERET ================= */
+.interet-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+.interet-card{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+    transition:.3s;
+}
+.interet-card:hover{
+    transform:translateY(-8px);
+}
+.interet-card h3{
+    color:#0B3C5D;
+    margin-bottom:10px;
+}
+.interet-card a{
+    display:inline-block;
+    margin-top:20px;
+    color:#C9A227;
+    font-weight:bold;
+}
+
+/* ================= DERNIERES MEDITATIONS ================= */
+.meditation-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+.meditation-card{
+    background:#f7f9fc;
+    padding:35px;
+    border-radius:25px;
+}
+.meditation-card h4{
+    color:#0B3C5D;
+}
+audio{width:100%;margin-top:15px}
+
+/* ================= THEME WEEK ================= */
+.theme-week{
+    background:linear-gradient(135deg,#0B3C5D,#08263D);
+    color:white;
+    padding:80px 40px;
+    border-radius:30px;
+    text-align:center;
+}
+.theme-week h2{font-size:36px}
+.theme-week h3{color:#C9A227}
+.theme-week a{
+    display:inline-block;
+    margin-top:30px;
+    background:#C9A227;
+    padding:15px 40px;
+    border-radius:40px;
+    color:#0B3C5D;
+    font-weight:bold;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .verse-box{grid-template-columns:1fr;text-align:center}
+}
+
+</style>
+
+<!-- CAROUSEL -->
+{% if carousel_versets %}
+<section class="text-carousel">
+<div class="carousel-track">
+{% for v in carousel_versets %}
+<div class="carousel-item">
+“ {{ v.verset|truncatewords:18 }} ”
+<span>— {{ v.reference }}</span>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+
+<!-- VERSET DU JOUR -->
+{% if verset %}
+<section class="section verse-box">
+<div class="verse-text">
+<h1>Verset du Jour</h1>
+<p class="verse">“ {{ verset.verset }} ”</p>
+<span class="reference">{{ verset.reference }}</span>
+
+{% if verset.audio %}
+<audio controls>
+<source src="{{ verset.audio.url }}">
+</audio>
+{% endif %}
+</div>
+
+{% if verset.image %}
+<div class="verse-image">
+<img src="{{ verset.image.url }}">
+</div>
+{% endif %}
+</section>
+{% endif %}
+
+<!-- EXPLORER PAR INTERET -->
+<section class="section">
+<h2 class="section-title">📚 Explorer par intérêt</h2>
+<p class="section-sub">Choisis un thème spirituel et entre dans une méditation profonde.</p>
+
+<div class="interet-grid">
+{% for theme in explorer_interets %}
+<div class="interet-card">
+<h3>{{ theme.titre }}</h3>
+<p>{{ theme.description|truncatewords:20 }}</p>
+
+{% if theme.slug %}
+<a href="{% url 'theme_detail' theme.slug %}">Découvrir →</a>
+{% endif %}
+</div>
+{% endfor %}
+</div>
+</section>
+
+<!-- DERNIERES MEDITATIONS -->
+<section class="section">
+<h2 class="section-title">🎧 Dernières méditations</h2>
+
+<div class="meditation-grid">
+{% for m in dernieres_meditations %}
+<div class="meditation-card">
+<h4>{{ m.reference }}</h4>
+<p>{{ m.verset|truncatewords:20 }}</p>
+{% if m.audio %}
+<audio controls>
+<source src="{{ m.audio.url }}">
+</audio>
+{% endif %}
+</div>
+{% endfor %}
+</div>
+</section>
+
+<!-- THEME WEEK -->
+{% if theme_semaine %}
+<section class="section theme-week">
+<h2>🎯 Thème du jour</h2>
+<h3>{{ theme_semaine.titre }}</h3>
+<p>{{ theme_semaine.description|truncatewords:30 }}</p>
+<a href="{% url 'themes_list' %}">Tous les thèmes</a>
+</section>
+{% endif %}
+
+{% endblock %}

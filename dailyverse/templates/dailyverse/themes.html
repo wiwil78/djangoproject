@@ -1,0 +1,222 @@
+{% extends 'dailyverse/base.html' %}
+{% block title %}Thèmes spirituels | WN Ministries{% endblock %}
+
+{% block content %}
+
+<style>
+/* HERO */
+.hero{
+    background:linear-gradient(135deg,#0B3C5D,#061C2D);
+    color:white;
+    padding:120px 20px;
+    text-align:center;
+}
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+.hero p{
+    font-size:20px;
+    max-width:800px;
+    margin:auto;
+    color:#f1d48f;
+}
+.hero .cta{
+    margin-top:40px;
+    display:inline-block;
+    padding:15px 35px;
+    background:#C9A227;
+    color:#0B3C5D;
+    font-weight:bold;
+    border-radius:40px;
+    text-decoration:none;
+}
+
+/* SECTIONS */
+.section{
+    max-width:1200px;
+    margin:100px auto;
+    padding:0 20px;
+}
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+.section-title h2{
+    font-size:38px;
+    color:#0B3C5D;
+}
+.section-title p{
+    color:#666;
+}
+
+/* FEATURED */
+.featured{
+    background:#F8F8F8;
+    border-radius:30px;
+    padding:60px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+.featured h3{
+    font-size:32px;
+    color:#0B3C5D;
+}
+.featured .btn{
+    margin-top:20px;
+    display:inline-block;
+    padding:14px 30px;
+    background:#0B3C5D;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+}
+
+/* THEMES GRID */
+.themes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.theme-card{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    display:flex;
+    flex-direction:column;
+}
+.theme-card h4{
+    font-size:22px;
+    color:#0B3C5D;
+}
+.theme-meta{
+    font-size:14px;
+    color:#999;
+    margin:10px 0;
+}
+.theme-card p{
+    flex-grow:1;
+}
+.theme-card a{
+    margin-top:20px;
+    text-align:center;
+    padding:12px;
+    border-radius:25px;
+    background:#C9A227;
+    color:#0B3C5D;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* WHY */
+.why{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+.why div{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+/* CALL */
+.call{
+    background:#0B3C5D;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+.call h2{
+    font-size:36px;
+}
+.call a{
+    margin-top:30px;
+    display:inline-block;
+    padding:14px 35px;
+    background:#C9A227;
+    color:#0B3C5D;
+    border-radius:40px;
+    font-weight:bold;
+    text-decoration:none;
+}
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Méditez selon votre saison</h1>
+    <p>
+        « Ta parole est une lampe à mes pieds, et une lumière sur mon sentier »
+        <br>— Psaume 119:105
+    </p>
+    <a href="#themes" class="cta">Explorer les thèmes</a>
+</section>
+
+<!-- FEATURED -->
+<section class="section">
+    <div class="featured">
+        <div>
+            <h3>🔥 Thème de la semaine</h3>
+            <h4>{{ themes.0.titre }}</h4>
+            <p>{{ themes.0.description|truncatewords:30 }}</p>
+            <a href="{% url 'theme_detail' themes.0.slug %}" class="btn">
+                Commencer la méditation
+            </a>
+        </div>
+        <div>
+            <p><strong>Pourquoi ce thème ?</strong></p>
+            <p>
+                Dieu parle toujours au bon moment.
+                Ce thème est une réponse divine pour cette semaine.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- THEMES -->
+<section class="section" id="themes">
+    <div class="section-title">
+        <h2>Tous les thèmes</h2>
+        <p>Choisissez selon votre besoin spirituel</p>
+    </div>
+
+    <div class="themes-grid">
+        {% for theme in themes %}
+        <div class="theme-card">
+            <h4>{{ theme.titre }}</h4>
+            <div class="theme-meta">
+                📅 {{ theme.date_debut }} • 📖 {{ theme.meditations.count }} méditations
+            </div>
+            <p>{{ theme.description|truncatewords:22 }}</p>
+            <a href="{% url 'theme_detail' theme.slug %}">
+                Découvrir
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+    <div class="section-title">
+        <h2>Pourquoi méditer par thème ?</h2>
+    </div>
+    <div class="why">
+        <div>📖 Une direction claire pour la semaine</div>
+        <div>🙏 Une progression spirituelle</div>
+        <div>🎧 Une immersion quotidienne</div>
+    </div>
+</section>
+
+<!-- CALL -->
+<section class="call">
+    <h2>Commence aujourd’hui</h2>
+    <p>Une parole. Un jour. Une transformation.</p>
+    <a href="/">Retour à l’accueil</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}WN Ministries{% endblock %}</title>
+
+<style>
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f8;
+    color:#1a1a1a;
+}
+
+/* ================= HEADER ================= */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:linear-gradient(90deg,#071a2f,#0d3b66);
+    box-shadow:0 8px 25px rgba(0,0,0,.4);
+}
+.header-wrap{
+    max-width:1300px;
+    margin:auto;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px;
+    font-weight:700;
+    color:#fff;
+}
+.logo img{
+    height:52px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+nav a{
+    color:#f1d48f;
+    font-weight:500;
+    text-decoration:none;
+    position:relative;
+    padding:6px 0;
+}
+nav a::after{
+    content:'';
+    position:absolute;
+    bottom:-4px;
+    left:0;
+    width:0;
+    height:2px;
+    background:#d4af37;
+    transition:.3s;
+}
+nav a:hover::after{width:100%;}
+
+/* SEARCH FORM */
+.search{
+    display:flex;
+}
+.search input{
+    padding:8px 14px;
+    border:none;
+    border-radius:25px 0 0 25px;
+}
+.search button{
+    padding:8px 16px;
+    border:none;
+    border-radius:0 25px 25px 0;
+    background:#d4af37;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* ================= HERO CAROUSEL ================= */
+.hero-carousel{
+    position:relative;
+    height:85vh;
+    overflow:hidden;
+}
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+.slide.active{opacity:1}
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.slide-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.slide-content h1{
+    font-size:52px;
+    text-shadow:0 5px 20px rgba(0,0,0,.7);
+}
+.slide-content p{
+    max-width:700px;
+    font-size:20px;
+    margin-top:15px;
+    color:#f1d48f;
+}
+
+/* ================= MAIN ================= */
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#071a2f;
+    color:#f1d48f;
+    padding:40px 20px;
+}
+.footer-wrap{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+footer h4{color:#fff;margin-bottom:10px;}
+footer a{color:#f1d48f; text-decoration:none;}
+footer a:hover{color:#C9A227;}
+.copy{text-align:center;margin-top:30px;font-size:13px;}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="header-wrap">
+    <div class="logo">
+        <img src="{% static 'images/logown.png' %}">
+        WN Ministries
+    </div>
+
+    <nav>
+        <a href="{% url 'home' %}">Accueil</a>
+        <a href="{% url 'themes_list' %}">Thèmes</a>
+       <!-- <a href="{% url 'search' %}">Versets</a> -->
+        <a href="{% url 'prayer' %}">Prière</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+
+    <form class="search" action="{% url 'search' %}">
+        <input name="q" placeholder="Rechercher un verset">
+        <button>🔍</button>
+    </form>
+</div>
+</header>
+
+<!-- HERO CAROUSEL -->
+<section class="hero-carousel">
+    <div class="slide active">
+        <img src="{% static 'images/c4.png' %}">
+        <!--<div class="slide-content">
+            <h1>Verset du Jour</h1>
+            <p>La Parole de Dieu pour fortifier ton âme chaque matin</p>
+        </div>  -->
+    </div>
+    <div class="slide">
+        <img src="{% static 'images/c5.png' %}">
+        <!--<div class="slide-content">
+            <h1>Foi • Espérance • Vie</h1>
+        </div>-->
+    </div>
+
+    <div class="slide">
+        <img src="{% static 'images/cendre.png' %}">
+        <!--<div class="slide-content">
+            <h1>Foi • Espérance • Vie</h1>
+        </div>-->
+    </div>
+
+    </section>
+
+<!-- MAIN CONTENT -->
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-wrap">
+    <div>
+        <h4>WN Ministries</h4>
+        <p>Encouragement biblique quotidien.</p>
+    </div>
+    <div>
+        <h4>Liens</h4>
+        <a href="{% url 'home' %}">Accueil</a><br>
+        <a href="{% url 'prayer' %}">Prière</a><br>
+        <a href="{% url 'contact' %}">Contact</a><br>
+        <a href="{% url 'themes_list' %}">Thèmes</a>
+    </div>
+    <div>
+        <h4>Contact</h4>
+        <p>Email: contact@wnministries.org</p>
+    </div>
+</div>
+<div class="copy">© {% now "Y" %} WN Ministries</div>
+</footer>
+
+<script>
+let slides=document.querySelectorAll('.slide');
+let i=0;
+setInterval(()=>{
+    slides[i].classList.remove('active');
+    i=(i+1)%slides.length;
+    slides[i].classList.add('active');
+},6000);
+</script>
+
+</body>
+</html>
